@@ -25,6 +25,16 @@ jobs:
         working-directory: kor-react
         run: npm ci
 
+      - name: Test
+        working-directory: kor-react
+        env:
+          CI: true
+        run: npm test -- --watchAll=false
+
+      - name: Test legal docs parser
+        working-directory: kor-react
+        run: npm run test:legal
+
       - name: Build
         working-directory: kor-react
         env:
