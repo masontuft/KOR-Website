@@ -23,6 +23,18 @@ gh pr create
 
 This keeps `main` clean and lets changes go through code review before landing.
 
+## Autofix pipeline approvals
+
+For `autofix/issue-*` pull requests opened by the scheduled autofix run:
+
+1. Mason adds `agent-ready` to a scout issue. This approves the work.
+2. Autofix opens a draft pull request without waiting for plan approval.
+3. Mason marks it Ready for review. This approves the approach.
+4. The reviewer treats the approach as approved. A missing plan approval is not a finding. Reviewer feedback may be fixed and pushed without asking.
+5. Once the reviewer approves, Mason merges.
+
+Agents never add `agent-ready`, mark one of these pull requests ready, or merge it. All other work follows the usual rules.
+
 ## Skill routing
 
 When the user's request matches an available skill, invoke it via the Skill tool. When in doubt, invoke the skill.
