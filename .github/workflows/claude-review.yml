@@ -29,7 +29,7 @@ jobs:
             # which is what makes reviews post as claude[bot].
             id-token: write
         steps:
-            - uses: actions/checkout@v6
+            - uses: actions/checkout@v7
               with:
                   fetch-depth: 0
 
