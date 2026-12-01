@@ -27,11 +27,15 @@ This keeps `main` clean and lets changes go through code review before landing.
 
 For `autofix/issue-*` pull requests opened by the scheduled autofix run:
 
-1. Mason adds `agent-ready` to a scout issue. This approves the work.
+1. Mason adds `agent-ready` to an issue. This approves the work. Autofix checks the label again at the start of every run and never takes an issue without it.
 2. Autofix opens a draft pull request without waiting for plan approval.
 3. Mason marks it Ready for review. This approves the approach.
 4. The reviewer treats the approach as approved. A missing plan approval is not a finding. Reviewer feedback may be fixed and pushed without asking.
 5. Once the reviewer approves, Mason merges.
+
+Reviewer mode: automatic. `.github/workflows/claude-review.yml` reviews every pull request on open and on each push, so Autofix fixes review feedback while the pull request is still a draft, for at most 3 rounds.
+
+The `autofix/` branch prefix is the accepted exception to the `<type>/<short-description>` branch rule. A skipped issue gets one `claude-skipped` comment with a reason: `needs-human` (waits until Mason comments or edits the issue), `scope` (blocks for 14 days) or `blocked` (clears when the blocker closes). The rules live in the multi-agent-workflow skill in masontuft/Skills.
 
 Agents never add `agent-ready`, mark one of these pull requests ready, or merge it. All other work follows the usual rules.
 
