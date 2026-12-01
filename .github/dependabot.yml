@@ -8,6 +8,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    ignore:
+      # react-scripts 5 runs Jest 27, so the types must stay on 27.
+      # Remove this rule when moving off react-scripts.
+      - dependency-name: "@types/jest"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
