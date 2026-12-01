@@ -47,7 +47,7 @@ jobs:
         run: npm run sync:legal
 
       - name: Open PR if the text changed
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           branch: sync/legal-docs
           delete-branch: true
