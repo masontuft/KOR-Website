@@ -6,7 +6,7 @@
     "@auth0/auth0-react": "^2.30.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@mui/material": "^7.3.6",
+    "@mui/material": "^9.6.0",
     "@posthog/react": "^1.11.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.8.0",
