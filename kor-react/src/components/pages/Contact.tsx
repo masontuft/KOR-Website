@@ -90,9 +90,13 @@ const Contact: React.FC = () => {
         <div className="contact-card">
           <h1>Mason Tuft</h1>
           <img
-            src="/images/Mason_riding_moab_1.0.png"
+            src="/images/Mason_riding_moab_1.0.webp"
             alt="Mason"
             className="image_100"
+            width={750}
+            height={509}
+            style={{ height: 'auto' }}
+            loading="lazy"
           />
           <h3 className="title">Developer/CEO</h3>
           <h3 className="title">
