@@ -43,3 +43,8 @@ instagram_automation/
 
 # macOS/Finder duplicate-copy artifacts (e.g. "frame_0041 2.webp", "script 2.py")
 * 2.*
+
+# Generated output: rebuilt by `npm run build`, `jest --coverage` and `lhci` (#109)
+/dist/
+/coverage/
+/.lighthouseci/
